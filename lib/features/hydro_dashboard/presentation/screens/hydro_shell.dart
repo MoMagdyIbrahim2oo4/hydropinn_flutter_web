@@ -4,6 +4,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/services.dart';
 import 'package:hydropinn_flutter_web/core/constants/app_colors.dart';
 import 'package:hydropinn_flutter_web/features/hydro_dashboard/presentation/widgets/custom_painters.dart';
+import 'package:hydropinn_flutter_web/features/hydro_dashboard/presentation/widgets/station_decision_card.dart';
+import 'package:hydropinn_flutter_web/features/hydro_dashboard/presentation/widgets/groundwater_assistant_card.dart';
+import 'package:hydropinn_flutter_web/features/hydro_dashboard/presentation/widgets/pinn_demo_card.dart';
 import 'package:hydropinn_flutter_web/features/hydro_dashboard/presentation/state_management/hydro_controller.dart';
 
 class HydroAppShell extends StatefulWidget {
@@ -1814,6 +1817,14 @@ class _HydroAppShellState extends State<HydroAppShell> {
           },
         ),
         const SizedBox(height: 16),
+        _panelCard(
+          tag: 'CHENNAI · SOURCE MATRIX',
+          title: ctrl.lang == 'ar'
+              ? 'استعلام دعم القرار للمحطات'
+              : 'Station Decision Support Lookup',
+          child: StationDecisionCard(colors: c, lang: ctrl.lang),
+        ),
+        const SizedBox(height: 16),
         // Egyptian Strategic Groundwater Basins Context
         _panelCard(
           tag: ctrl.t('risk.egyptTag'),
@@ -1902,6 +1913,12 @@ class _HydroAppShellState extends State<HydroAppShell> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        _panelCard(
+          tag: 'PINN · SYNTHETIC BENCHMARK',
+          title: ctrl.lang == 'ar' ? 'اختبار النموذج الفيزيائي' : 'Physics model test',
+          child: PinnDemoCard(colors: c, lang: ctrl.lang),
+        ),
+        const SizedBox(height: 16),
         // 4 Accuracy KPIs
         LayoutBuilder(
           builder: (context, box) {
@@ -2022,7 +2039,9 @@ class _HydroAppShellState extends State<HydroAppShell> {
   // ===========================================================================
   Widget _buildDataView() {
     final csvText = ctrl.generateCsv();
-    const dotnetContract = '''POST /api/v1/pinn/predict
+    const dotnetContract = '''ILLUSTRATIVE CONTRACT ONLY — not connected to a backend; values below are mock examples.
+
+POST /api/v1/pinn/predict
 Content-Type: application/json
 
 // Request Payload (from Flutter Web / Mobile Client):
@@ -2049,6 +2068,14 @@ Content-Type: application/json
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        _panelCard(
+          tag: 'GROUNDED KNOWLEDGE · OPTIONAL LLM',
+          title: ctrl.lang == 'ar'
+              ? 'مساعد معرفة المياه الجوفية'
+              : 'Groundwater Knowledge Assistant',
+          child: GroundwaterAssistantCard(colors: c, lang: ctrl.lang),
+        ),
+        const SizedBox(height: 16),
         _panelCard(
           tag: ctrl.t('data.tableTag'),
           title: ctrl.t('data.tableTitle'),

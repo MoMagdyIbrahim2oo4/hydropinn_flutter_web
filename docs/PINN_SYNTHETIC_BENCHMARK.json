@@ -1,0 +1,17 @@
+{
+  "status": "synthetic_dimensionless_benchmark_only",
+  "seed": 42,
+  "steps": 2000,
+  "testPoints": 1024,
+  "testRmse": 0.0034880249395177424,
+  "testMae": 0.002445572728113867,
+  "testResidualRms": 0.24682347678847635,
+  "finalTrainingLoss": {
+    "physics": 0.0002108334058301843,
+    "observations": 9.576788164082864e-06,
+    "boundary": 3.166168965269012e-05,
+    "initial": 6.37303924348678e-05,
+    "total": 0.0003158022760818251
+  },
+  "egyptValidated": false
+}

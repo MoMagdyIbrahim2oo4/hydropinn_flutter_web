@@ -1,0 +1,27 @@
+{
+  "status": "exploratory_static_depth_baselines_not_pinn",
+  "archiveSha256": "4a946488d5f101b5d4fbf9ae6a0172f2a36f84394db3ad1ea7dccb9b3c28460f",
+  "profileCount": 30,
+  "depthRangeCm": [
+    40.0,
+    130.0
+  ],
+  "monthlyRows": 3276,
+  "monthlyHeadNonempty": 0,
+  "evaluation": "leave_one_profile_out; spatial dependence may make scores optimistic",
+  "metrics": {
+    "training_mean": {
+      "mae_cm": 19.436781609195403,
+      "rmse_cm": 25.1517392660904
+    },
+    "nearest_profile": {
+      "mae_cm": 18.666666666666668,
+      "rmse_cm": 29.011491975882016
+    }
+  },
+  "limitations": [
+    "Profiles represent one sampling campaign, November 2025, per bundled README.",
+    "Depth to water table is not hydraulic head relative to a common datum.",
+    "No temporal forecasting or groundwater-flow validation is established."
+  ]
+}
