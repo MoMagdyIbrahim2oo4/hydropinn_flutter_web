@@ -17,6 +17,23 @@ python -m ai_backend
 Open Data in Flutter and ask the assistant. The default model is
 `gemini-2.5-flash`. Override with `HYDROPINN_GEMINI_MODEL` if needed.
 The key is used only by the backend. Never paste it into Flutter or commit it.
+Each teammate can create their own free-tier key. The repository includes
+`.env.example` as a template. Copy it to `.env` locally and fill in the key.
+The backend reads environment variables, so load the local file in PowerShell
+before starting it if using this template
+
+```powershell
+Copy-Item .env.example .env
+# Edit .env locally, then load its entries into this terminal
+Get-Content .env | Where-Object { $_ -match '^[A-Z_]+=.+' } | ForEach-Object {
+    $name, $value = $_ -split '=', 2
+    [Environment]::SetEnvironmentVariable($name, $value, 'Process')
+}
+python -m ai_backend
+```
+
+Run `Copy-Item` only when creating the file. Each teammate should keep their
+own key private. If a key was shared publicly, revoke it and create a new one.
 Without a key the assistant returns attributed excerpts. Provider failures
 return an error and do not silently fabricate a generated answer.
 
