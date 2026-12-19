@@ -1,5 +1,11 @@
 # HydroPINN — منصة التنبؤ بحركة المياه الجوفية (نسخة Flutter Web)
 
+> AI integration status: The original dashboard remains a synthetic Egypt-context demo. The separate Chennai station lookup is sourced from the provided decision matrix. PINN inference remains disabled until scientific validation and a model artifact are available. See docs/AI_SYSTEM_ARCHITECTURE.md and docs/SETUP_GUIDE.md.
+
+The Python AI service supports deterministic station lookups and grounded retrieval over attributed official-source summaries. Optional LLM generation uses a backend-only key. See docs/SETUP_GUIDE.md for running the API and client, and artifacts/ for reproducible data-quality and split reports.
+
+PINN research and validation findings, including why inference remains gated, are documented in docs/PINN_DEVELOPMENT_REPORT.md, docs/PHYSICAL_MODEL_DOCUMENTATION.md, and docs/PINN_EVALUATION_REPORT.md.
+
 تحويل كامل ومطابق 1:1 لمنصة **HydroPINN (الإصدار 2.4)** من HTML/CSS/JS إلى تطبيق **Flutter Web** متكامل يدعم العربية (RTL) والإنجليزية (LTR)، الثيم الليلي والنهاري، والرسوم البيانية العلمية المخصصة عبر `CustomPainter`.
 
 ## المميزات المحولة بالكامل

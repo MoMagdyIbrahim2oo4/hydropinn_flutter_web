@@ -1,0 +1,30 @@
+{
+  "equationId": null,
+  "coordinateUnits": null,
+  "lengthUnit": null,
+  "timeUnits": null,
+  "headUnits": null,
+  "headDatum": null,
+  "parameterSource": null,
+  "domain": {
+    "geometry": "polygon",
+    "vertices": null
+  },
+  "conductivityTensor": {
+    "values": null,
+    "units": null,
+    "source": null
+  },
+  "specificStorage": {
+    "value": null,
+    "units": null,
+    "source": null
+  },
+  "initialCondition": null,
+  "initialConditionSource": null,
+  "boundaryConditions": null,
+  "boundaryConditionSource": null,
+  "sourceTerm": null,
+  "sourceTermSource": null,
+  "notes": "Template only. Fill from reviewed scientific sources; never use as training configuration while null or unapproved."
+}
