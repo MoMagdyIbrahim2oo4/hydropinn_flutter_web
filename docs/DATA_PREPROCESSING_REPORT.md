@@ -21,4 +21,4 @@ Two deterministic evaluation designs are generated:
 
 Affine feature/target ranges are fitted on training rows separately for each split. No cleaned dataset is created because duplicate dispositions and physical semantics are unresolved. The split designs do not establish operational validity or resolve missing metadata.
 
-Reproduce reports using python -m ai_backend.analyze_data --dataset PATH_TO_groundwater_pinn_dataset.csv --out ai/pinn/evaluation.
+Reproduce reports using `dotnet run --project backend/src/HydroPinn.DataTool -- --dataset PATH_TO_groundwater_pinn_dataset.csv --out ai/pinn/evaluation`.

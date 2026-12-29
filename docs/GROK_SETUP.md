@@ -8,7 +8,7 @@ set the key privately using a secure prompt:
 $secret = Read-Host "Grok API key" -AsSecureString
 $env:XAI_API_KEY = [System.Net.NetworkCredential]::new("", $secret).Password
 $env:HYDROPINN_XAI_MODEL = "grok-4.7"
-python -m ai_backend
+dotnet run --project backend/src/HydroPinn.Api
 ```
 
 Set the model ID to one available to your account. The backend sends the question

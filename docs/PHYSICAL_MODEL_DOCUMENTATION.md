@@ -28,7 +28,7 @@ Define a_x = d(x_norm)/d(x_physical), a_t = d(t_norm)/d(t_physical), and a_h = d
 
 Thus a_h=1/σ_h. For x_norm = a_x*x_physical + b_x, a_x is the input scaler's forward scale (not its inverse). Mixed derivatives use the product of the corresponding input scales divided by a_h.
 
-The same applies to y. The original notebook computes derivatives of normalized output with respect to normalized x/y/t and inserts them directly into the physical residual, without these factors. ai_backend/pinn_service.py implements affine/standardized derivative conversions with tests. Correct scaling is necessary but not sufficient: the physical units and equation must first be known.
+The same applies to y. The original notebook computes derivatives of normalized output with respect to normalized x/y/t and inserts them directly into the physical residual, without these factors. backend/src/HydroPinn.Core/Pinn/PinnScalers.cs implements affine/standardized derivative conversions with tests (ported from the former `ai_backend/pinn_service.py`). Correct scaling is necessary but not sufficient: the physical units and equation must first be known.
 
 ## Configurable gate
 

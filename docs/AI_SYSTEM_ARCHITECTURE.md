@@ -6,15 +6,16 @@
       Risk & Decision → exact station lookup
       Data & Export → grounded knowledge assistant
         ↓ configurable JSON HTTP API
-    Python standard-library service (loopback by default)
+    ASP.NET Core minimal API (.NET 10, backend/src/HydroPinn.Api, loopback by default)
       Station service → external CSV, read-only, SHA-256 versioned
       RAG → curated CGWB source summaries + BM25 retrieval
-      Optional LLM → OpenAI Responses API, backend key only
+      Optional LLM → Gemini / xAI / OpenAI Responses API / local / Pollinations, backend key only
       PINN API → fail-closed until validated model and adapter exist
+      DataTool CLI → read-only data-quality and split reports
 
-The station service has no TensorFlow or LLM dependency. Retrieval works without an API key and returns attributed summaries. Generation is optional. The synthetic Egypt-context dashboard remains separate from the supplied Chennai files.
+The station service has no ML or LLM dependency. Retrieval works without an API key and returns attributed summaries. Generation is optional. The synthetic Egypt-context dashboard remains separate from the supplied Chennai files.
 
-The runnable implementation uses Python's standard-library HTTP server because Python is present in the workspace while the .NET SDK is unavailable. The existing .NET contract remains illustrative; the JSON API contract can be rehosted later if the project runtime requires it.
+The backend was ported from the original Python standard-library service to ASP.NET Core with the same JSON contract, environment variables and behavior. The HTTP API lives in `backend/src/HydroPinn.Api`; station lookup, RAG/BM25, LLM providers, PINN gates and the data pipeline are in `backend/src/HydroPinn.Core`; the CLI replaces `python -m ai_backend.analyze_data` with `dotnet run --project backend/src/HydroPinn.DataTool`. Automated tests moved from Python `unittest` to xUnit in `backend/tests/HydroPinn.Tests`.
 
 ## Model and data status
 

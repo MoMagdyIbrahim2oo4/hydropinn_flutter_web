@@ -1,8 +1,36 @@
+# Python (research scripts under ai/pinn)
 __pycache__/
 *.py[cod]
 .venv/
 .venv-pinn/
+.pytest_cache/
 ai/pinn/outputs/
+
+# Local secrets and generated environment files
 .env
 .env.*
 !.env.example
+
+# .NET backend
+backend/**/bin/
+backend/**/obj/
+*.user
+*.suo
+TestResults/
+.vs/
+artifacts/
+
+# Flutter / Dart tooling and build output
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub/
+.pub-cache/
+build/
+coverage/
+
+# IDE
+.idea/
+.vscode/
+*.iml

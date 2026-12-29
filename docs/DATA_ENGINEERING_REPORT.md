@@ -22,6 +22,6 @@ The 20-station matrix has no missing fields. Every station coordinate falls insi
 
 ## Reproduction and unresolved items
 
-Run python -m ai_backend.analyze_data --dataset PATH_TO_groundwater_pinn_dataset.csv --out artifacts. The tool writes reports and split indices without changing the source or creating a cleaned dataset. Before scientific preprocessing, resolve tuple conflicts and confirm units, CRS, datum, time meaning, station joins and measurement quality.
+Run `dotnet run --project backend/src/HydroPinn.DataTool -- --dataset PATH_TO_groundwater_pinn_dataset.csv --out artifacts`. The tool writes reports and split indices without changing the source or creating a cleaned dataset. Before scientific preprocessing, resolve tuple conflicts and confirm units, CRS, datum, time meaning, station joins and measurement quality.
 
 The generated scaling metadata is not authorization to feed values into a physical equation.
