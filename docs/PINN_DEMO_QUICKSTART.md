@@ -3,12 +3,16 @@
 From the repository root in PowerShell:
 
 ```powershell
+# Optional: train the synthetic PyTorch benchmark checkpoint (Python research script).
 python -m venv .venv-pinn
 .\.venv-pinn\Scripts\python.exe -m pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
 .\.venv-pinn\Scripts\python.exe -m ai.pinn.src.benchmark --steps 2000
-$env:HYDROPINN_PINN_DEMO_CHECKPOINT = (Resolve-Path ai/pinn/outputs/benchmark/synthetic_benchmark.pt).Path
-.\.venv-pinn\Scripts\python.exe -m ai_backend
+
+# Start the .NET backend.
+dotnet run --project backend/src/HydroPinn.Api
 ```
+
+> Note: the .NET backend does not host a PyTorch runtime. `POST /api/v1/pinn/demo:predict` returns `503 DEMO_UNAVAILABLE` and `pinnSyntheticDemo` stays `false` in `/api/v1/health/ready`; the synthetic benchmark cannot be served by the .NET backend without a ported model runtime.
 
 In another terminal:
 

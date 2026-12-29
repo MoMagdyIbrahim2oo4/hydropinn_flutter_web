@@ -10,7 +10,7 @@ The preserved Colab notebook defines a SIREN/Fourier-feature network and residua
 
 ## Implemented safe portion
 
-ai_backend/pinn_service.py contains affine input and affine/standardized output scaling plus first/second derivative conversion helpers. Unit tests check chain-rule factors and verify that inference fails closed without a validated artifact. These helpers do not make the current PINN scientifically valid.
+backend/src/HydroPinn.Core/Pinn/PinnScalers.cs contains affine input and affine/standardized output scaling plus first/second derivative conversion helpers (ported from the former `ai_backend/pinn_service.py`). Unit tests check chain-rule factors and verify that inference fails closed without a validated artifact. These helpers do not make the current PINN scientifically valid.
 
 ## Required evidence to unblock
 

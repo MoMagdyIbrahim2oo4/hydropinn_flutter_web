@@ -1,6 +1,6 @@
 # Backend Architecture Proposal
 
-Status: design only. The repository has a sample `.NET 8` PINN API contract in the Data & Export view, but no implemented backend or live Flutter API client. The sample payload/metrics must not be read as a deployed or validated service.
+Status: design rationale retained; the modular monolith described below is now implemented as an ASP.NET Core minimal API on .NET 10 in `backend/` (Core + Api + DataTool), with station lookup, RAG assistant and fail-closed PINN gates. The `.NET 8` sample PINN payload/metrics in the Data & Export view are still illustrative and must not be read as a deployed or validated service.
 
 ## Recommended modular shape
 

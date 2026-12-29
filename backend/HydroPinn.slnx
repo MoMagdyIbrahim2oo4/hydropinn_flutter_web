@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HydroPinn.Api/HydroPinn.Api.csproj" />
+    <Project Path="src/HydroPinn.Core/HydroPinn.Core.csproj" />
+    <Project Path="src/HydroPinn.DataTool/HydroPinn.DataTool.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HydroPinn.Tests/HydroPinn.Tests.csproj" />
+  </Folder>
+</Solution>

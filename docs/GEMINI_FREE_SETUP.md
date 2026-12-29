@@ -11,7 +11,7 @@ From the project root in PowerShell:
 ```powershell
 $secret = Read-Host "Gemini API key" -AsSecureString
 $env:GEMINI_API_KEY = [System.Net.NetworkCredential]::new("", $secret).Password
-python -m ai_backend
+dotnet run --project backend/src/HydroPinn.Api
 ```
 
 Open Data in Flutter and ask the assistant. The default model is
@@ -29,7 +29,7 @@ Get-Content .env | Where-Object { $_ -match '^[A-Z_]+=.+' } | ForEach-Object {
     $name, $value = $_ -split '=', 2
     [Environment]::SetEnvironmentVariable($name, $value, 'Process')
 }
-python -m ai_backend
+dotnet run --project backend/src/HydroPinn.Api
 ```
 
 Run `Copy-Item` only when creating the file. Each teammate should keep their

@@ -2,9 +2,23 @@
 
 > AI integration status: The original dashboard remains a synthetic Egypt-context demo. The separate Chennai station lookup is sourced from the provided decision matrix. PINN inference remains disabled until scientific validation and a model artifact are available. See docs/AI_SYSTEM_ARCHITECTURE.md and docs/SETUP_GUIDE.md.
 
-The Python AI service supports deterministic station lookups and grounded retrieval over attributed official-source summaries. Optional LLM generation uses a backend-only key. See docs/SETUP_GUIDE.md for running the API and client, and artifacts/ for reproducible data-quality and split reports.
+The .NET AI backend (`backend/`, ASP.NET Core on .NET 10) supports deterministic station lookups and grounded retrieval over attributed official-source summaries. Optional LLM generation uses a backend-only key. See docs/SETUP_GUIDE.md for running the API and client, and artifacts/ for reproducible data-quality and split reports.
 
 PINN research and validation findings, including why inference remains gated, are documented in docs/PINN_DEVELOPMENT_REPORT.md, docs/PHYSICAL_MODEL_DOCUMENTATION.md, and docs/PINN_EVALUATION_REPORT.md.
+
+## تشغيل الـ Backend (.NET 10)
+
+يتطلب .NET SDK 10. من جذر المستودع في PowerShell:
+
+```powershell
+$env:HYDROPINN_STATION_MATRIX = 'C:\path\to\standard_pinn_decision_support_matrix.csv'
+$env:HYDROPINN_COORDINATE_CRS = 'EPSG:4326'
+dotnet run --project backend/src/HydroPinn.Api
+```
+
+- الاختبارات: `dotnet test backend/HydroPinn.slnx`
+- تقارير جودة البيانات والانقسامات: `dotnet run --project backend/src/HydroPinn.DataTool -- --dataset C:\path\to\groundwater_pinn_dataset.csv --out artifacts`
+- نفس عقد الـ API القديم بالضبط: `GET /api/v1/health/live`, `GET /api/v1/health/ready`, `POST /api/v1/stations/decision-support:lookup`, `POST /api/v1/assistant/ask`, `POST /api/v1/pinn/predict`, `POST /api/v1/pinn/demo:predict`.
 
 تحويل كامل ومطابق 1:1 لمنصة **HydroPINN (الإصدار 2.4)** من HTML/CSS/JS إلى تطبيق **Flutter Web** متكامل يدعم العربية (RTL) والإنجليزية (LTR)، الثيم الليلي والنهاري، والرسوم البيانية العلمية المخصصة عبر `CustomPainter`.
 
@@ -33,6 +47,16 @@ hydropinn_flutter_web/
 ├── web/
 │   ├── index.html
 │   └── manifest.json
+├── backend/                      # .NET 10 backend (ASP.NET Core minimal API + Core + DataTool + xUnit tests)
+│   ├── HydroPinn.slnx
+│   ├── src/
+│   │   ├── HydroPinn.Api/        # HTTP endpoints and CORS
+│   │   ├── HydroPinn.Core/       # station lookup, RAG/BM25, LLM providers, PINN gates, data pipeline
+│   │   └── HydroPinn.DataTool/   # CLI for data-quality and split reports
+│   └── tests/HydroPinn.Tests/    # xUnit unit + API integration tests
+├── knowledge/                    # attributed CGWB / Egypt source summaries (JSONL)
+├── docs/                         # architecture, setup, validation and data reports
+├── ai/pinn/                      # research scripts and synthetic PINN benchmark (PyTorch, optional)
 └── lib/
     ├── main.dart                 # نقطة الدخول الرئيسية والتطبيق المتكامل
     ├── core/
